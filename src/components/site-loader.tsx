@@ -203,7 +203,7 @@ export default function SiteLoader() {
       <div className="loader-grid" aria-hidden="true" />
       <div className="loader-ring" aria-hidden="true">
         <Image
-          src="/images/hero-obsidian-portal-alpha.png"
+          src="/images/hero-obsidian-portal-alpha.webp"
           alt=""
           fill
           priority

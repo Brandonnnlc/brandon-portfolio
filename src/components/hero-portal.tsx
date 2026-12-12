@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-const PORTAL_TEXTURE = "/images/hero-obsidian-portal-alpha.png";
+const PORTAL_TEXTURE = "/images/hero-obsidian-portal-alpha.webp";
 
 export default function HeroPortal() {
   const hostRef = useRef<HTMLDivElement>(null);

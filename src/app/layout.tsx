@@ -7,10 +7,17 @@ import Cursor from "@/components/cursor";
 import { PageTransition } from "@/components/page-transition";
 import "./globals.css";
 
+// Absolute base for share-preview (Open Graph) image URLs. Set
+// NEXT_PUBLIC_SITE_URL to pin a custom domain; on Vercel the production
+// domain is used automatically, and localhost only in local dev.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-  ),
+  metadataBase: new URL(siteUrl),
   title: "Brandon Lim — Designer & Creative Developer",
   description:
     "Singapore-based UI/UX designer and frontend developer creating useful, expressive digital products.",
@@ -21,7 +28,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og.png",
+        url: "/og.jpg",
         width: 1200,
         height: 630,
         alt: "Brandon Lim — Designer and Creative Developer",
@@ -33,7 +40,7 @@ export const metadata: Metadata = {
     title: "Brandon Lim — Designer & Creative Developer",
     description:
       "Product design, frontend engineering and visual experiments from Singapore.",
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
 };
 

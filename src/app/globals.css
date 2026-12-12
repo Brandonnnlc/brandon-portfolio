@@ -571,7 +571,7 @@ html.menu-open .header-pill { display: none; }
 
 .hero-portal-fallback {
   z-index: 1;
-  background: url("/images/hero-obsidian-portal-alpha.png") center / contain no-repeat;
+  background: url("/images/hero-obsidian-portal-alpha.webp") center / contain no-repeat;
   opacity: 0.88;
   filter: saturate(1.04) contrast(1.03);
   transition: opacity 0.7s ease;

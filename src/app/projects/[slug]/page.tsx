@@ -1,11 +1,14 @@
 import { projects } from "@/data/projects";
 import ProjectDetailClient from "./project-detail-client";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { notFound } from "next/navigation";
 
 type PageProps = {
     params: Promise<{ slug: string }>;
 };
+
+// Only the slugs below exist; anything else is a real 404.
+export const dynamicParams = false;
 
 // Generate static params for all project slugs
 export function generateStaticParams() {
@@ -21,11 +24,25 @@ export async function generateMetadata({
     const { slug } = await params;
     const project = projects.find((p) => p.slug === slug);
     if (!project) {
-        return { title: "Project Not Found | Brandon" };
+        return { title: "Project Not Found — Brandon Lim" };
     }
+    const title = `${project.title} — Brandon Lim`;
+    const cover = project.images?.[0];
     return {
-        title: `${project.title} — Brandon Lim`,
+        title,
         description: project.description,
+        openGraph: {
+            title,
+            description: project.description,
+            type: "article",
+            ...(cover && { images: [{ url: cover.src, alt: cover.alt }] }),
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description: project.description,
+            ...(cover && { images: [cover.src] }),
+        },
     };
 }
 
@@ -34,18 +51,7 @@ export default async function ProjectPage({ params }: PageProps) {
     const project = projects.find((p) => p.slug === slug);
     const projectIndex = projects.findIndex((p) => p.slug === slug);
 
-    if (!project) {
-        return (
-            <main className="min-h-screen bg-background text-foreground flex items-center justify-center">
-                <div className="text-center">
-                    <h1 className="text-4xl font-bold mb-4">Project Not Found</h1>
-                    <Link href="/" className="text-primary hover:underline">
-                        ← Back to home
-                    </Link>
-                </div>
-            </main>
-        );
-    }
+    if (!project) notFound();
 
     const nextProject = projects[(projectIndex + 1) % projects.length];
     const prevProject =
